@@ -133,7 +133,7 @@ public sealed class PortalStage : MonoBehaviour
     [SerializeField, Min(0f)] private float birdShadowSlant = 0.35f;
 
     [Tooltip("地形擴散到最外面的半徑（公尺），要蓋到小島的邊緣。")]
-    [SerializeField, Min(0.01f)] private float frontMaxRadius = 0.16f;
+    [SerializeField, Min(0.01f)] private float frontMaxRadius = 0.18f;
 
     [Tooltip("鳥群停下來群飛後，地形擴散到整張卡要幾秒。")]
     [SerializeField, Min(0.1f)] private float terrainGrowSeconds = 2f;
@@ -223,6 +223,7 @@ public sealed class PortalStage : MonoBehaviour
     private float seed;
     private float redPreview, yellowPreview;
     private float redFront, yellowFront;
+    private float redFrontVelocity, yellowFrontVelocity;
     private float split;
     private Vector2 splitDir = Vector2.right;
     private float blueAmount;
@@ -724,7 +725,16 @@ public sealed class PortalStage : MonoBehaviour
             switch (state.phase)
             {
                 case Phase.OnStage: mode = FrontMode.Full; break;
-                case Phase.Emerging: mode = FrontMode.Follow; follow = AverageBirdRadius(state); break;
+                case Phase.Emerging:
+                {
+                    // 前緣追著鳥群；但鳥剛噴出時都在窗口正上方，所以也照時間穩定往外推，不會卡住再暴衝
+                    float rim = holeRadius + rimWidth;
+                    float progress = Smooth(Mathf.Clamp01(state.phaseTime / Mathf.Max(0.01f, state.phaseLength)));
+                    mode = FrontMode.Follow;
+                    follow = Mathf.Max(AverageBirdRadius(state) * 1.3f + 0.004f,
+                                       Mathf.Lerp(rim, frontMaxRadius * 0.75f, progress));
+                    break;
+                }
                 case Phase.Inside: mode = FrontMode.Rim; break;
                 case Phase.Diving: mode = FrontMode.Hold; break;
                 default: mode = FrontMode.Shrink; break;
@@ -748,8 +758,8 @@ public sealed class PortalStage : MonoBehaviour
 
         redPreview = Approach(redPreview, redPreviewOn, previewGrowSeconds, terrainShrinkSeconds);
         yellowPreview = Approach(yellowPreview, yellowPreviewOn, previewGrowSeconds, terrainShrinkSeconds);
-        redFront = MoveFront(redFront, redMode, redFollow);
-        yellowFront = MoveFront(yellowFront, yellowMode, yellowFollow);
+        redFront = MoveFront(redFront, ref redFrontVelocity, redMode, redFollow);
+        yellowFront = MoveFront(yellowFront, ref yellowFrontVelocity, yellowMode, yellowFollow);
 
         // 兩種地形都在時各占一邊：紅色往紅卡那一側，黃色往黃卡那一側。
         bool both = redFront > 0.001f && yellowFront > 0.001f;
@@ -975,33 +985,54 @@ public sealed class PortalStage : MonoBehaviour
         shadowWasEmpty = !any;
     }
 
-    /// <summary>依模式移動地形前緣的半徑（公尺）。</summary>
-    private float MoveFront(float current, FrontMode mode, float followRadius)
+    /// <summary>
+    /// 依模式移動地形前緣的半徑（公尺）。用 SmoothDamp（像彈簧一樣有加速、減速），
+    /// 換模式時速度會自然銜接，不會忽快忽慢。
+    /// </summary>
+    private float MoveFront(float current, ref float velocity, FrontMode mode, float followRadius)
     {
         float rim = holeRadius + rimWidth;
-        float dt = Time.deltaTime;
+        float target;
+        float smoothTime;
 
         switch (mode)
         {
             case FrontMode.Full:
-                return Mathf.MoveTowards(current, frontMaxRadius, frontMaxRadius / terrainGrowSeconds * dt);
+                target = frontMaxRadius;
+                smoothTime = terrainGrowSeconds * 0.45f;
+                break;
 
             case FrontMode.Follow:
-            {
                 // 前緣在鳥群外面一點；只往外推，不會因為鳥轉回來而縮回去
-                float target = Mathf.Clamp(followRadius * 1.3f + 0.004f, rim, frontMaxRadius);
-                return Mathf.Max(current, Mathf.MoveTowards(current, target, frontMaxRadius / followSeconds * dt));
-            }
+                target = Mathf.Max(current, Mathf.Clamp(followRadius, rim, frontMaxRadius));
+                smoothTime = followSeconds * 0.5f;
+                break;
 
             case FrontMode.Rim:
-                return Mathf.MoveTowards(current, rim, rim / rimSeconds * dt);
+                target = rim;
+                smoothTime = rimSeconds * 0.5f;
+                break;
 
             case FrontMode.Hold:
+                velocity = 0f;
                 return current;
 
             default:
-                return Mathf.MoveTowards(current, 0f, frontMaxRadius / terrainShrinkSeconds * dt);
+                target = 0f;
+                smoothTime = terrainShrinkSeconds * 0.4f;
+                break;
         }
+
+        float next = Mathf.SmoothDamp(current, target, ref velocity, smoothTime, Mathf.Infinity, Time.deltaTime);
+
+        // 已經非常接近目標就直接停在目標上（地形不再變化，就不用每幀重烤高度圖）
+        if (Mathf.Abs(next - target) < 0.0002f)
+        {
+            velocity = 0f;
+            return target;
+        }
+
+        return next;
     }
 
     /// <summary>已經從窗口噴出來（在卡面上方）的鳥，離窗口中心的平均水平距離。</summary>

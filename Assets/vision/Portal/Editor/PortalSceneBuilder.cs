@@ -3,9 +3,15 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 /// <summary>
-/// 選單：Tools → 傳送門測試 → 建立虛擬圖卡測試場景。
+/// 選單：Tools → TEAM2 → 傳送門 → 虛擬卡測試。
 /// 建立一張虛擬桌面和四張可拖曳的虛擬圖卡（紅、黃、藍、橘），橘卡是傳送門舞台。
 /// 不需要手機或鏡頭，也不會修改原本的 A01 手機 AR 場景。
+///
+/// 這個檔案也是三個選單共用的「傳送門本體」：
+/// EnsurePortalMaterials（材質）、BuildPortal（橘卡上的地形、傳送窗、PortalStage）、
+/// 圖卡圖片 / 鳥群 Prefab 路徑、AddBlueRepulsor（藍卡驅離）。
+/// 改這些地方，「打包手機 APK」（PortalARBuilder）和「Webcam 測試」（WebcamSceneBuilder）
+/// 下次執行時就會跟著更新；只有 Build() 裡的虛擬桌面、鏡頭、卡片擺放是虛擬卡測試自己的。
 ///
 /// 橘卡的樣子（跟同學卡片的風格一致：米色紙、黑墨版畫線條、一個主色）：
 /// - 卡面上 = 一層一層撕紙疊出來的沙漠地形（每次隨機生成），中央凹下去是傳送窗
@@ -18,19 +24,23 @@ public static class PortalSceneBuilder
     private const float TerrainSize = 0.32f;     // 地形紙的大小（撕紙小島直徑約 26cm，從卡片長到桌面上）
     private const float TerrainStep = 0.0025f;   // 每層紙的高度差
     private const int TerrainLayerCount = 22;    // 最高約 5.5cm
+    private const float SeaSize = 0.48f;         // 海的大小（小島外圍還有一圈海）
     private const float AboveHeight = 0.075f;    // 鳥群在地形上方飛的高度（比地形最高處還高）
     private const float InsideBirdDepth = 0.028f;
     private const float InsideFloorDepth = 0.05f;
     private const string Root = "Assets/vision/Portal";
     private const string MaterialFolder = Root + "/Materials";
     private const string ScenePath = Root + "/PortalTest.unity";
+    // ---------- 三個選單共用 ----------
     private const string ImageFolder = "Assets/vision/Reference_image/";
-    private const string RedImage = ImageFolder + "ChatGPT 圖像 2026年10月28日 下午03_14_02.png";
-    private const string YellowImage = ImageFolder + "ChatGPT 圖像 2026年10月28日 下午03_14_17.png";
-    private const string BlueImage = ImageFolder + "ChatGPT 圖像 2026年10月29日 上午11_58_01.png";
-    private const string OrangeImage = ImageFolder + "ChatGPT 圖像 2026年10月29日 上午11_58_41.png";
+    internal const string RedImage = ImageFolder + "ChatGPT 圖像 2026年10月28日 下午03_14_02.png";
+    internal const string YellowImage = ImageFolder + "ChatGPT 圖像 2026年10月28日 下午03_14_17.png";
+    internal const string BlueImage = ImageFolder + "ChatGPT 圖像 2026年10月29日 上午11_58_01.png";
+    internal const string OrangeImage = ImageFolder + "ChatGPT 圖像 2026年10月29日 上午11_58_41.png";
+    internal const string RedFlockPrefab = "Assets/vision/Prefabs/FlockEffect.prefab";
+    internal const string YellowFlockPrefab = "Assets/vision/Prefabs/FlockEffect_Yellow.prefab";
+    internal const float CardSize = 0.1f;     // 跟 ImageTargets 設定的 10cm 一樣
 
-    private const float CardSize = 0.1f;      // 跟 ImageTargets 設定的 10cm 一樣
     private const float FloorSize = 0.3f;
     private const float LayerSize = 0.2f;
 
@@ -53,7 +63,7 @@ public static class PortalSceneBuilder
         (0.013f, 0.024f, new Color(0.25f, 0.24f, 0.22f), new Color(0.6f, 0.57f, 0.52f), 0.45f, 0.85f), // 炭灰紙
     };
 
-    [MenuItem("Tools/傳送門測試/建立虛擬圖卡測試場景")]
+    [MenuItem("Tools/TEAM2/傳送門/虛擬卡測試", priority = 1)]
     public static void Build()
     {
         if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath) != null &&
@@ -109,18 +119,11 @@ public static class PortalSceneBuilder
         GameObject blue = MakeCard("Card_Blue_T", blueMat, new Vector3(0.3f, 0.004f, -0.08f));
         GameObject orange = MakeCard("Card_Orange_Stage", orangeMat, new Vector3(0.05f, 0.002f, 0.05f));
 
-        SetFlock(red, "Assets/vision/Prefabs/FlockEffect.prefab");
-        SetFlock(yellow, "Assets/vision/Prefabs/FlockEffect_Yellow.prefab");
+        SetFlock(red, RedFlockPrefab);
+        SetFlock(yellow, YellowFlockPrefab);
 
         BuildPortal(orange.transform, portal);
-
-        // 藍卡驅離：沿用 BlueCardRepulsor 的「電腦預覽」功能，把虛擬藍卡當成藍卡。
-        var systems = new GameObject("Systems");
-        var repulsor = systems.AddComponent<BlueCardRepulsor>();
-        var rso = new SerializedObject(repulsor);
-        rso.FindProperty("editorPreview").boolValue = true;
-        rso.FindProperty("previewTarget").objectReferenceValue = blue.transform;
-        rso.ApplyModifiedPropertiesWithoutUndo();
+        AddBlueRepulsor(new GameObject("Systems"), blue.transform);
 
         EditorSceneManager.SaveScene(scene, ScenePath);
         Selection.activeGameObject = orange;
@@ -143,7 +146,7 @@ public static class PortalSceneBuilder
         {
             mask = MakeMaterial("Mat_PortalMaskTorn", "Portal/MaskTorn"),
             terrain = MakeMaterial("Mat_PaperTerrain", "Portal/PaperTerrain"),
-            sea = MakeMaterial("Mat_PaperSea", "Portal/PaperTerrain"),
+            sea = MakeMaterial("Mat_PaperSea", "Portal/PaperSea"),
             bake = MakeMaterial("Mat_TerrainBake", "Hidden/Portal/TerrainBake"),
             floor = MakeMaterial("Mat_PortalTopoFloor", "Portal/TopoFloor"),
             bird = MakeMaterial("Mat_BirdInside", "Portal/SpriteInside"),
@@ -154,16 +157,17 @@ public static class PortalSceneBuilder
         m.mask.SetFloat("_Radius", WindowRadius);
         m.mask.SetFloat("_Tear", 0.003f); // 跟地形窗口的撕痕一樣，邊緣才對得齊
 
-        foreach (Material terrain in new[] { m.terrain, m.sea })
-        {
-            terrain.SetFloat("_Size", TerrainSize);
-            terrain.SetFloat("_LayerStep", TerrainStep);
-            terrain.SetFloat("_MaxHeight", TerrainStep * TerrainLayerCount);
-            // 影子取樣往光源方向偏 3.5mm（換算成 UV）
-            terrain.SetVector("_LightOffset", new Vector4(0.6f, 0.8f, 0f, 0f) * (0.0035f / TerrainSize));
-        }
+        m.terrain.SetFloat("_Size", TerrainSize);
+        m.terrain.SetFloat("_LayerStep", TerrainStep);
+        m.terrain.SetFloat("_MaxHeight", TerrainStep * TerrainLayerCount);
+        // 影子取樣往光源方向偏 3.5mm（換算成 UV）
+        m.terrain.SetVector("_LightOffset", new Vector4(0.6f, 0.8f, 0f, 0f) * (0.0035f / TerrainSize));
 
-        m.sea.SetFloat("_IsSea", 1f);
+        // 海比地形紙大：小島外圍還有一圈海
+        m.sea.SetFloat("_Size", SeaSize);
+        m.sea.SetFloat("_TerrainSize", TerrainSize);
+        m.sea.SetFloat("_MaxHeight", TerrainStep * TerrainLayerCount);
+        m.sea.SetFloat("_HoleRadius", WindowRadius);
         m.floor.SetFloat("_Size", FloorSize);
 
         for (int i = 0; i < Layers.Length; i++)
@@ -218,7 +222,7 @@ public static class PortalSceneBuilder
 
         // 海（藍卡靠近時才出現，高度由 PortalStage 控制）
         GameObject sea = MakeQuad("Sea", terrainRoot, m.sea, false);
-        sea.transform.localScale = new Vector3(TerrainSize, TerrainSize, 1f);
+        sea.transform.localScale = new Vector3(SeaSize, SeaSize, 1f);
         sea.GetComponent<Renderer>().enabled = false;
 
         // 窗內世界：圓形撕紙隧道 + 洞底地形圖
@@ -264,6 +268,19 @@ public static class PortalSceneBuilder
         for (int i = 0; i < layers.Length; i++)
             layerProp.GetArrayElementAtIndex(i).objectReferenceValue = layers[i];
 
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    /// <summary>
+    /// 藍卡驅離：沿用同學 BlueCardRepulsor 的「電腦預覽」功能，把 blueTarget 當成藍卡。
+    /// 虛擬卡測試和 Webcam 測試共用（手機 AR 版直接用 A01 裡原本的 BlueCardRepulsor）。
+    /// </summary>
+    internal static void AddBlueRepulsor(GameObject host, Transform blueTarget)
+    {
+        var repulsor = host.AddComponent<BlueCardRepulsor>();
+        var so = new SerializedObject(repulsor);
+        so.FindProperty("editorPreview").boolValue = true;
+        so.FindProperty("previewTarget").objectReferenceValue = blueTarget;
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 

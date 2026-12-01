@@ -149,7 +149,10 @@ public sealed class PortalStage : MonoBehaviour
     [SerializeField, Min(0.01f)] private float seaRadius = 0.25f;
 
     [Tooltip("漲潮時海平面最高到多高（公尺）。")]
-    [SerializeField, Min(0f)] private float maxSeaLevel = 0.012f;
+    [SerializeField, Min(0f)] private float maxSeaLevel = 0.009f;
+
+    [Tooltip("小島外圍的海，從海岸往外擴大多寬（公尺）。")]
+    [SerializeField, Min(0f)] private float oceanWidth = 0.08f;
 
     [Header("除錯")]
     [SerializeField] private bool logTransitions = true;
@@ -209,6 +212,8 @@ public sealed class PortalStage : MonoBehaviour
     private static readonly int FrontMaxId = Shader.PropertyToID("_FrontMax");
     private static readonly int TerrainTexId = Shader.PropertyToID("_TerrainTex");
     private static readonly int BirdShadowTexId = Shader.PropertyToID("_BirdShadowTex");
+    private static readonly int OceanRadiusId = Shader.PropertyToID("_OceanRadius");
+    private static readonly int TerrainSizeId = Shader.PropertyToID("_TerrainSize");
 
     private const int ShadowResolution = 64;
     private static readonly int RedAmountId = Shader.PropertyToID("_RedAmount");
@@ -796,14 +801,33 @@ public sealed class PortalStage : MonoBehaviour
 
         if (seaLayer != null)
         {
-            bool showSea = seaLevel > 0.0003f;
+            // 藍卡靠近：先在小島外圍出現一圈海、從海岸往外擴大，水位再慢慢漲上來淹過低處
+            bool showSea = blueAmount > 0.001f;
             seaLayer.enabled = showSea;
 
             if (showSea)
             {
+                float oceanRadius = Mathf.Lerp(islandRadius - 0.01f, islandRadius + oceanWidth, Smooth(Mathf.Clamp01(blueAmount * 1.6f)));
+                float level = Mathf.Lerp(0.001f, maxSeaLevel, Smooth(Mathf.Clamp01(blueAmount * 1.3f - 0.3f)));
+
                 Vector3 p = seaLayer.transform.localPosition;
-                seaLayer.transform.localPosition = new Vector3(p.x, seaLevel, p.z);
-                ApplyTerrain(seaLayer, seaLevel, seaLevel);
+                seaLayer.transform.localPosition = new Vector3(p.x, level, p.z);
+
+                seaLayer.GetPropertyBlock(props);
+                props.SetFloat(SeaLevelId, level);
+                props.SetFloat(OceanRadiusId, oceanRadius);
+                props.SetFloat(HoleRadiusId, holeRadius);
+                props.SetFloat(SizeId, seaLayer.transform.localScale.x);
+                props.SetFloat(TerrainSizeId, terrainSize);
+                props.SetFloat(MaxHeightId, maxHeight);
+
+                if (terrainTexture != null)
+                    props.SetTexture(TerrainTexId, terrainTexture);
+
+                if (birdShadowTexture != null)
+                    props.SetTexture(BirdShadowTexId, birdShadowTexture);
+
+                seaLayer.SetPropertyBlock(props);
             }
         }
 

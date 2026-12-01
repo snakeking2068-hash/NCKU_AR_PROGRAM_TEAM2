@@ -10,10 +10,12 @@ using UnityEngine.XR.ARSubsystems;
 using Object = UnityEngine.Object;
 
 /// <summary>
-/// 選單：Tools → 傳送門測試 → 打包 AR 傳送門版 APK。
+/// 選單：Tools → TEAM2 → 傳送門 → 打包手機 APK。
+///
+/// 傳送門本體、圖卡圖片都來自 PortalSceneBuilder（虛擬卡測試），那邊更新後這裡打包就會跟著更新。
 ///
 /// 做的事（原本的 A01 場景、ImageTargets、ImageCubeSpawner 都不修改）：
-/// 1. 建立傳送門 Prefab（洞口、洞壁、天空、PortalStage）。
+/// 1. 用 PortalSceneBuilder.BuildPortal 建立傳送門 Prefab（地形、傳送窗、PortalStage）。
 /// 2. 複製 ImageTargets → ImageTargets_Portal，加入橘卡 Orange_Stage_Target（10cm）。
 /// 3. 複製 A01 → A01_Portal，把 ImageCubeSpawner 換成 PortalARSpawner，改用新的圖卡庫。
 /// 4. 只用 A01_Portal 打包 Android APK，輸出到專案資料夾的 Builds/。
@@ -25,17 +27,16 @@ public static class PortalARBuilder
     private const string ScenePath = Root + "/A01_Portal.unity";
     private const string LibraryPath = Root + "/ImageTargets_Portal.asset";
     private const string StagePrefabPath = Root + "/PortalStage_AR.prefab";
-    private const string ImageFolder = "Assets/vision/Reference_image/";
-    private const string RedImage = ImageFolder + "ChatGPT 圖像 2026年10月28日 下午03_14_02.png";
-    private const string YellowImage = ImageFolder + "ChatGPT 圖像 2026年10月28日 下午03_14_17.png";
-    private const string BlueImage = ImageFolder + "ChatGPT 圖像 2026年10月29日 上午11_58_01.png";
-    private const string OrangeImage = ImageFolder + "ChatGPT 圖像 2026年10月29日 上午11_58_41.png";
+    private const string RedImage = PortalSceneBuilder.RedImage;
+    private const string YellowImage = PortalSceneBuilder.YellowImage;
+    private const string BlueImage = PortalSceneBuilder.BlueImage;
+    private const string OrangeImage = PortalSceneBuilder.OrangeImage;
     private const string StageImageName = "Orange_Stage_Target";
-    private const float CardSize = 0.1f;
+    private const float CardSize = PortalSceneBuilder.CardSize;
 
     private const string ApkPath = "Builds/NCKU_AR_Portal.apk";
 
-    [MenuItem("Tools/傳送門測試/打包 AR 傳送門版 APK")]
+    [MenuItem("Tools/TEAM2/傳送門/打包手機 APK", priority = 2)]
     public static void BuildApk()
     {
         if (!EditorUtility.DisplayDialog("打包 APK",
@@ -86,13 +87,6 @@ public static class PortalARBuilder
         {
             Fail($"打包失敗（{summary.result}，{summary.totalErrors} 個錯誤）。請看 Console 裡紅色的錯誤訊息。");
         }
-    }
-
-    [MenuItem("Tools/傳送門測試/只建立 AR 傳送門場景（不打包）")]
-    public static void PrepareSceneMenu()
-    {
-        if (PrepareScene())
-            EditorUtility.DisplayDialog("AR 傳送門", "已建立 " + ScenePath, "好");
     }
 
     private static bool PrepareScene()

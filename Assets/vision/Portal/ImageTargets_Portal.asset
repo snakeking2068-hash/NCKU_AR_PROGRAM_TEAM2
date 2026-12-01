@@ -18,8 +18,8 @@ MonoBehaviour:
     m_Storage: []
   m_Images:
   - m_SerializedGuid:
-      m_GuidLow: 4859072957658979621
-      m_GuidHigh: 14721171876495657893
+      m_GuidLow: 5578493310029068763
+      m_GuidHigh: 17044024566606132889
     m_SerializedTextureGuid:
       m_GuidLow: 2374550995661648963
       m_GuidHigh: 6602368364805004425
@@ -28,8 +28,8 @@ MonoBehaviour:
     m_Name: Red_L_Target
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5438044198806898600
-      m_GuidHigh: 12230562598929507972
+      m_GuidLow: 4719883410187917772
+      m_GuidHigh: 14779369295493666695
     m_SerializedTextureGuid:
       m_GuidLow: 11476499526323527179
       m_GuidHigh: 12576177360713248712
@@ -38,8 +38,8 @@ MonoBehaviour:
     m_Name: Yellow_I_Target
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 5389419773692154085
-      m_GuidHigh: 842878673933012663
+      m_GuidLow: 5067384968124489119
+      m_GuidHigh: 16930130288577556915
     m_SerializedTextureGuid:
       m_GuidLow: 4594883739491346138
       m_GuidHigh: 6056492385245708522
@@ -48,8 +48,8 @@ MonoBehaviour:
     m_Name: Blue_T_Target
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
-      m_GuidLow: 4825823211484898186
-      m_GuidHigh: 13395201887920064654
+      m_GuidLow: 5411387233049255443
+      m_GuidHigh: 15096710772720434831
     m_SerializedTextureGuid:
       m_GuidLow: 4761606867844041120
       m_GuidHigh: 14130306792013591979

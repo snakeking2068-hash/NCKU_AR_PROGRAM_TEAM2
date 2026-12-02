@@ -209,6 +209,101 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1173562353
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1173562355}
+  - component: {fileID: 1173562354}
+  m_Layer: 0
+  m_Name: GameObject (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1173562354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1173562353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b784c37684175a44a758ad3c93e1bd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: "Assembly-CSharp::\u84BC\u9DFA_\u8DEF\u5F91"
+  "\u84BC\u9DFAPrefab": {fileID: 3197827472989518815, guid: eefc4c3f07f4a8642a4545d9445b7bd2, type: 3}
+  "\u500B\u9AD4\u6578\u91CF": 3
+  "\u81EA\u52D5\u5339\u914D\u6A21\u578B\u7FFC\u5C55": 1
+  "\u76EE\u6A19\u6A21\u578B\u7FFC\u5C55": 0.65
+  "\u984D\u5916\u6A21\u578B\u500D\u7387": 1
+  "\u6A21\u578B\u671D\u5411\u88DC\u511FEuler": {x: 0, y: -90, z: 0}
+  LandingPoints: []
+  LandingPointCapacity: 1
+  ApproachDistance: 1.05
+  MinStandingTime: 8
+  MaxStandingTime: 16
+  EnableWading: 1
+  EnableForaging: 1
+  "\u6D89\u6C34\u6D3B\u52D5\u534A\u5F91": 0.18
+  "\u4F7F\u7528\u7A7A\u4E2D\u5F15\u5C0E\u9EDE\u6A5F\u7387": 0.35
+  "\u7BC4\u570D\u4E2D\u5FC3\u504F\u79FB": {x: 0, y: 0.65, z: 0}
+  "\u7BC4\u570D\u534A\u5F91": {x: 2.35, y: 0.85, z: 1.75}
+  "\u908A\u754C\u9810\u8B66\u6BD4\u4F8B": 0.58
+  SeparationWeight: 2.4
+  AlignmentWeight: 0.22
+  CohesionWeight: 0.04
+  PathWeight: 1.7
+  BoundaryWeight: 2.8
+  FormationWeight: 0
+  "\u9130\u5C45\u534A\u5F91": 1.15
+  "\u5206\u96E2\u8DDD\u96E2": 0.75
+  CruiseSpeed: 0.55
+  TakeoffSpeed: 0.32
+  LandingSpeed: 0.12
+  Acceleration: 0.45
+  RotationSpeed: 95
+  MinimumTurnRadius: 0.62
+  FlightHeight: 0.75
+  "\u500B\u9AD4\u901F\u5EA6\u5DEE\u7570": 0.08
+  "\u500B\u9AD4\u9AD8\u5EA6\u5DEE\u7570": 0.035
+  "\u555F\u7528\u5074\u50BE": 1
+  "\u6700\u5927\u5074\u50BE\u89D2": 9
+  "\u555F\u7528\u907F\u969C": 0
+  "\u969C\u7919\u7269\u5716\u5C64":
+    serializedVersion: 2
+    m_Bits: 0
+  "\u63A2\u6E2C\u7403\u534A\u5F91": 0.22
+  "\u63A2\u6E2C\u8DDD\u96E2": 0.9
+  "\u907F\u969C\u6B0A\u91CD": 2.5
+  "\u98DB\u884C\u52D5\u756B": Fly_Loop
+  "\u8D77\u98DB\u52D5\u756B": Takeoff
+  "\u964D\u843D\u52D5\u756B": Landing
+  "\u7AD9\u7ACB\u52D5\u756B": Standing
+  "\u6D89\u6C34\u52D5\u756B": Wading
+  "\u8993\u98DF\u52D5\u756B": Foraging
+  "\u5DE1\u98DB\u632F\u7FC5\u500D\u7387": 0.72
+--- !u!4 &1173562355
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1173562353}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.26205, y: 0, z: 3.25241}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1416562018
 GameObject:
   m_ObjectHideFlags: 0
@@ -573,3 +668,4 @@ SceneRoots:
   - {fileID: 2136879791}
   - {fileID: 2052922323}
   - {fileID: 931000437}
+  - {fileID: 1173562355}

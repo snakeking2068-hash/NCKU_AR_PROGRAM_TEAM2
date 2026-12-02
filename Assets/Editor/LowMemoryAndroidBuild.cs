@@ -34,7 +34,7 @@ public sealed class LowMemoryAndroidBuild : IPreprocessBuildWithReport
         );
     }
 
-    [MenuItem("Tools/Android Build/Apply Low Memory Limit")]
+    [MenuItem("Tools/TEAM2/Android 打包/套用低記憶體限制", priority = 200)]
     public static void ApplyFromMenu()
     {
         ApplyLimit();

@@ -122,7 +122,8 @@ public sealed class PortalARSpawner : MonoBehaviour
             // 已經飛進傳送門的鳥群：交給傳送門管，這裡不隱藏。
             // （卡片拿走時 PortalStage 會讓鳥飛回來，飛回來之後才會被隱藏）
             bool onOwnCard = instance.transform.parent == image.transform;
-            bool visible = !onOwnCard || tracking;
+            var adapter = instance.GetComponent<PortalFlockAdapter>();
+            bool visible = !onOwnCard || tracking || (adapter != null && adapter.IsPortalControlled);
 
             if (instance.activeSelf != visible)
                 instance.SetActive(visible);

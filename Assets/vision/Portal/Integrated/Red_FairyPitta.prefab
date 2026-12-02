@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &12492561304315887
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3367435386949430948}
+  - component: {fileID: 8715423024074795134}
+  m_Layer: 0
+  m_Name: "\u516B\u8272\u9CE5_\u8DEF\u5F91"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3367435386949430948
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 12492561304315887}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2394521883811554509}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8715423024074795134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 12492561304315887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c04262e456d7e459a03c300bc52741, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: "Assembly-CSharp::\u516B\u8272\u9CE5_\u8DEF\u5F91"
+  "\u516B\u8272\u9CE5Prefab": {fileID: 6426946408820613722, guid: 2be4411ca1ca52c49a72f6575b5397f1, type: 3}
+  "\u751F\u6210\u6A21\u578B\u5C3A\u5BF8\u500D\u7387": 0.25
+  "\u500B\u9AD4\u6578\u91CF": 20
+  "\u555F\u7528\u901F\u5EA6\u5DEE\u7570": 1
+  "\u901F\u5EA6\u5DEE\u7570\u6BD4\u4F8B": 0.207
+  "\u555F\u7528\u9AD8\u5EA6\u5DEE\u7570": 0
+  "\u9AD8\u5EA6\u5DEE\u7570": 0.025
+  "\u7BC0\u9EDE": []
+  "\u5230\u7AD9\u534A\u5F91": 0.12
+  "\u958B\u59CB\u964D\u843D\u8DDD\u96E2": 0.12
+  "\u505C\u9760\u534A\u5F91": 0.018
+  "\u8D77\u98DB\u9AD8\u5EA6": 0.08
+  "\u505C\u68F2\u79D2\u6578": {x: 2, y: 5}
+  "\u8993\u98DF\u79D2\u6578": {x: 3, y: 7}
+  "\u5730\u9762\u63A2\u7D22\u534A\u5F91": 0.035
+  "\u7BC4\u570D\u4E2D\u5FC3\u504F\u79FB": {x: 0, y: 0, z: 0}
+  "\u7BC4\u570D\u534A\u5F91": {x: 2, y: 0.5, z: 2}
+  "\u908A\u754C\u9810\u8B66\u6BD4\u4F8B": 0.72
+  "Separation\u5206\u96E2\u6B0A\u91CD": 2.2
+  "Alignment\u5C0D\u9F4A\u6B0A\u91CD": 0.12
+  "Cohesion\u51DD\u805A\u6B0A\u91CD": 0.02
+  "PathFollowing\u8DEF\u5F91\u6B0A\u91CD": 1.4
+  "BoundarySteering\u908A\u754C\u6B0A\u91CD": 2.4
+  "\u9130\u5C45\u534A\u5F91": 0.2
+  "\u5206\u96E2\u8DDD\u96E2": 0.085
+  "\u5DE1\u822A\u901F\u5EA6": 0.5
+  "\u6700\u4F4E\u98DB\u884C\u901F\u5EA6": 0.06
+  "\u6700\u9AD8\u98DB\u884C\u901F\u5EA6": 0.75
+  "\u6700\u5927\u8F49\u5411\u529B": 0.5
+  "\u6700\u5927\u5408\u529B": 0.8
+  "\u6700\u5927\u671D\u5411\u89D2\u901F\u5EA6": 180
+  "\u555F\u7528\u8F49\u5F4E\u5074\u50BE": 1
+  "\u6700\u5927\u5074\u50BE\u89D2": 12
+  "\u555F\u7528\u9023\u7E8C\u64FE\u52D5": 1
+  "\u64FE\u52D5\u5F37\u5EA6": 0.018
+  "\u64FE\u52D5\u983B\u7387": 0.45
+  "\u555F\u7528\u907F\u969C": 0
+  "\u969C\u7919\u7269\u5716\u5C64":
+    serializedVersion: 2
+    m_Bits: 0
+  "\u63A2\u6E2C\u7403\u534A\u5F91": 0.025
+  "\u63A2\u6E2C\u8DDD\u96E2": 0.12
+  "\u907F\u969C\u6B0A\u91CD": 2.5
+  "\u98DB\u884C\u52D5\u756B\u72C0\u614B": Fly_Loop
+  "\u964D\u843D\u52D5\u756B\u72C0\u614B": Landing
+  "\u505C\u68F2\u52D5\u756B\u72C0\u614B": Perching
+  "\u8993\u98DF\u52D5\u756B\u72C0\u614B": GroundForaging
+  "\u8D77\u98DB\u52D5\u756B\u72C0\u614B": Takeoff
+--- !u!1 &804836640629013791
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2394521883811554509}
+  - component: {fileID: 2509426492602680985}
+  m_Layer: 0
+  m_Name: Red_FairyPitta
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2394521883811554509
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804836640629013791}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3367435386949430948}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2509426492602680985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804836640629013791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdd42bb4ab840654a870cbc1eb4fbe98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PortalFlockAdapter

@@ -17,10 +17,10 @@ using UnityEngine.XR.ARSubsystems;
 ///
 /// 兩群鳥都來時，兩種地形各占一邊（往各自卡片所在的方向）。藍卡靠近時，地形低處漲潮。
 ///
-/// 鳥的移動：過渡期間 FlockController 照常在目的地群飛，這裡把還在路上的鳥「蓋過去」，
-/// 從目前位置沿著曲線追上牠在群飛中的位置；每隻鳥一抵達就直接加入群飛。
-/// （FlockController 用自己記住的位置移動鳥、只讀 Transform 的方向，所以覆蓋 Transform 不會打亂它）
+/// 原生路徑腳本持續模擬，PortalFlockAdapter 隔離模擬與顯示姿態；
+/// 本元件在 LateUpdate 套用進出窗口的飛行曲線，不更動原生行為狀態。
 /// </summary>
+[DefaultExecutionOrder(0)]
 public sealed class PortalStage : MonoBehaviour
 {
     [Header("傳送窗")]
@@ -32,6 +32,8 @@ public sealed class PortalStage : MonoBehaviour
 
     [Tooltip("鳥在窗內時使用的材質（Portal/SpriteInside），只在窗口範圍內顯示。")]
     [SerializeField] private Material insideBirdMaterial = null;
+    [SerializeField] private Shader insideMeshShader = null;
+    private readonly List<Material> meshMaterials = new List<Material>();
 
     [Tooltip("窗口半徑（公尺），要跟地形的 Window Radius 一樣。")]
     [SerializeField, Min(0.005f)] private float holeRadius = 0.016f;
@@ -167,8 +169,9 @@ public sealed class PortalStage : MonoBehaviour
     private sealed class Bird
     {
         public Transform transform;
-        public SpriteRenderer[] sprites;
-        public Material[] originalMaterials;
+        public Renderer[] renderers;
+        public Material[][] originalMaterials;
+        public Material[][] insideMaterials;
         public Vector3 originalScale;
         public bool usingInsideMaterial;
 
@@ -220,8 +223,8 @@ public sealed class PortalStage : MonoBehaviour
     private static readonly int YellowAmountId = Shader.PropertyToID("_YellowAmount");
     private static readonly int BlueAmountId = Shader.PropertyToID("_BlueAmount");
 
-    private readonly Dictionary<FlockController, FlockState> flocks = new Dictionary<FlockController, FlockState>();
-    private readonly List<FlockController> removeBuffer = new List<FlockController>();
+    private readonly Dictionary<PortalFlockAdapter, FlockState> flocks = new Dictionary<PortalFlockAdapter, FlockState>();
+    private readonly List<PortalFlockAdapter> removeBuffer = new List<PortalFlockAdapter>();
     private float nextScanTime;
 
     private MaterialPropertyBlock props;
@@ -249,6 +252,9 @@ public sealed class PortalStage : MonoBehaviour
 
     private void OnDestroy()
     {
+        foreach (var state in flocks.Values)
+            foreach (var bird in state.birds) SetInsideMaterial(bird, false);
+        foreach (Material material in meshMaterials) Destroy(material);
         if (terrainTexture != null)
             terrainTexture.Release();
 
@@ -280,9 +286,9 @@ public sealed class PortalStage : MonoBehaviour
 
         removeBuffer.Clear();
 
-        foreach (KeyValuePair<FlockController, FlockState> pair in flocks)
+        foreach (KeyValuePair<PortalFlockAdapter, FlockState> pair in flocks)
         {
-            FlockController flock = pair.Key;
+            PortalFlockAdapter flock = pair.Key;
             FlockState state = pair.Value;
 
             if (flock == null || state.home == null)
@@ -294,13 +300,13 @@ public sealed class PortalStage : MonoBehaviour
             UpdateState(flock, state);
         }
 
-        foreach (FlockController flock in removeBuffer)
+        foreach (PortalFlockAdapter flock in removeBuffer)
             flocks.Remove(flock);
 
         UpdateTerrain();
     }
 
-    private void UpdateState(FlockController flock, FlockState state)
+    private void UpdateState(PortalFlockAdapter flock, FlockState state)
     {
         bool homeVisible = IsCardVisible(state.home);
         state.hiddenTime = homeVisible ? 0f : state.hiddenTime + Time.deltaTime;
@@ -336,6 +342,8 @@ public sealed class PortalStage : MonoBehaviour
 
         if (IsFlying(state.phase))
             UpdateFlight(state);
+        flock.IsPortalControlled = state.phase != Phase.OnCard;
+        flock.IsInTransit = IsFlying(state.phase) || state.phase == Phase.Inside;
     }
 
     private static bool IsFlying(Phase phase)
@@ -356,18 +364,28 @@ public sealed class PortalStage : MonoBehaviour
         return image == null || image.trackingState == TrackingState.Tracking;
     }
 
+    public bool TryGetPhase(PortalFlockAdapter flock, out string phase)
+    {
+        if (flocks.TryGetValue(flock, out var state)) { phase = state.phase.ToString(); return true; }
+        phase = null; return false;
+    }
+
     private void ScanFlocks()
     {
-        foreach (FlockController flock in FindObjectsByType<FlockController>(FindObjectsSortMode.None))
+        // Existing sprite prefabs also participate without asset changes.
+        foreach (FlockController legacy in FindObjectsByType<FlockController>(FindObjectsSortMode.None))
+            if (legacy.GetComponent<PortalFlockAdapter>() == null)
+                legacy.gameObject.AddComponent<PortalFlockAdapter>();
+        foreach (PortalFlockAdapter flock in FindObjectsByType<PortalFlockAdapter>(FindObjectsSortMode.None))
         {
-            if (flocks.ContainsKey(flock) || flock.transform.parent == null)
+            if (flocks.ContainsKey(flock) || flock.transform.parent == null || flock.Birds.Count == 0)
                 continue;
 
             // 第一次看到的鳥群，它當下的父物件就是它「原本的卡片」。
             Transform home = flock.transform.parent;
             FlockSoftBoundary soft = flock.GetComponent<FlockSoftBoundary>();
 
-            if (soft == null)
+            if (soft == null && flock.GetComponent<FlockController>() != null)
                 soft = flock.gameObject.AddComponent<FlockSoftBoundary>();
 
             flocks.Add(flock, new FlockState { home = home, theme = GetTheme(home), softBoundary = soft });
@@ -391,7 +409,7 @@ public sealed class PortalStage : MonoBehaviour
 
     // ---------------------------------------------------------------- 飛行
 
-    private void BeginFlight(FlockController flock, FlockState state, Phase phase, Destination destination)
+    private void BeginFlight(PortalFlockAdapter flock, FlockState state, Phase phase, Destination destination)
     {
         if (state.birds.Count == 0)
             CollectBirds(flock, state);
@@ -401,7 +419,7 @@ public sealed class PortalStage : MonoBehaviour
         Vector3 up = transform.up;
 
         // 先記住每隻鳥「現在」看到的位置和前進方向，再把鳥群搬到目的地。
-        // 飛到一半改變目的地時，Transform 已經被 FlockController 改回群飛位置，要用上一幀畫面上的位置。
+        // 飛到一半改變目的地時，Transform 已經被 PortalFlockAdapter 改回群飛位置，要用上一幀畫面上的位置。
         foreach (Bird bird in state.birds)
         {
             if (bird.transform == null)
@@ -492,6 +510,9 @@ public sealed class PortalStage : MonoBehaviour
             longest = Mathf.Max(longest, bird.delay + bird.duration);
         }
 
+        flock.AreaScale = state.areaScale;
+        flock.IsPortalControlled = true;
+        flock.IsInTransit = true;
         state.phase = phase;
         state.phaseTime = 0f;
         state.phaseLength = longest;
@@ -511,13 +532,13 @@ public sealed class PortalStage : MonoBehaviour
             if (bird.transform == null)
                 continue;
 
-            // 這時 Transform 的位置是 FlockController 這一幀算出的群飛位置，就是這隻鳥要追上的目標。
+            // 這時 Transform 的位置是 PortalFlockAdapter 這一幀算出的群飛位置，就是這隻鳥要追上的目標。
             Vector3 target = bird.transform.position;
             float elapsed = state.phaseTime - bird.delay;
 
             if (elapsed >= bird.duration)
             {
-                // 已經抵達：完全交給 FlockController，直接加入群飛。
+                // 已經抵達：完全交給 PortalFlockAdapter，直接加入群飛。
                 bird.lastWorld = target;
                 SetInsideMaterial(bird, Vector3.Dot(target - transform.position, up) < 0f);
                 continue;
@@ -555,6 +576,8 @@ public sealed class PortalStage : MonoBehaviour
         }
 
         state.insideTime = 0f;
+        if (state.phase == Phase.OnCard || state.phase == Phase.OnStage)
+            foreach (Bird bird in state.birds) SetInsideMaterial(bird, false);
 
         if (logTransitions)
             Debug.Log($"[PortalStage] {state.home.name} 的鳥群：{PhaseName(state.phase)}", this);
@@ -1096,41 +1119,50 @@ public sealed class PortalStage : MonoBehaviour
 
     // ---------------------------------------------------------------- 鳥與材質
 
-    private static void CollectBirds(FlockController flock, FlockState state)
+    private void CollectBirds(PortalFlockAdapter flock, FlockState state)
     {
         state.birds.Clear();
-        FlockSoftBoundary soft = state.softBoundary;
-
-        foreach (Transform child in flock.transform)
+        foreach (Transform child in flock.Birds)
         {
-            SpriteRenderer[] sprites = child.GetComponentsInChildren<SpriteRenderer>(true);
-            var materials = new Material[sprites.Length];
-
-            for (int i = 0; i < sprites.Length; i++)
-                materials[i] = sprites[i].sharedMaterial;
-
-            state.birds.Add(new Bird
+            Renderer[] renderers = child.GetComponentsInChildren<Renderer>(true);
+            var originals = new Material[renderers.Length][];
+            var masked = new Material[renderers.Length][];
+            for (int i = 0; i < renderers.Length; i++)
             {
-                transform = child,
-                sprites = sprites,
-                originalMaterials = materials,
-                originalScale = soft != null ? soft.GetBaseScale(child) : child.localScale
-            });
+                originals[i] = renderers[i].sharedMaterials;
+                masked[i] = new Material[originals[i].Length];
+                for (int j = 0; j < originals[i].Length; j++)
+                {
+                    Material source = originals[i][j];
+                    if (renderers[i] is SpriteRenderer) { masked[i][j] = insideBirdMaterial; continue; }
+                    if (source == null || insideMeshShader == null) { masked[i][j] = source; continue; }
+                    var material = new Material(insideMeshShader);
+                    if (source.HasProperty("_BaseColor")) material.SetColor("_BaseColor", source.GetColor("_BaseColor"));
+                    else if (source.HasProperty("_Color")) material.SetColor("_BaseColor", source.GetColor("_Color"));
+                    string tex = source.HasProperty("_BaseMap") ? "_BaseMap" : "_MainTex";
+                    if (source.HasProperty(tex))
+                    {
+                        material.SetTexture("_BaseMap", source.GetTexture(tex));
+                        material.SetTextureScale("_BaseMap", source.GetTextureScale(tex));
+                        material.SetTextureOffset("_BaseMap", source.GetTextureOffset(tex));
+                    }
+                    meshMaterials.Add(material);
+                    masked[i][j] = material;
+                }
+            }
+            state.birds.Add(new Bird { transform = child, renderers = renderers,
+                originalMaterials = originals, insideMaterials = masked,
+                originalScale = state.softBoundary != null ? state.softBoundary.GetBaseScale(child) : flock.GetBaseScale(child) });
         }
     }
 
     private void SetInsideMaterial(Bird bird, bool inside)
     {
-        if (bird.usingInsideMaterial == inside || insideBirdMaterial == null)
-            return;
-
+        if (bird.usingInsideMaterial == inside) return;
         bird.usingInsideMaterial = inside;
-
-        for (int i = 0; i < bird.sprites.Length; i++)
-        {
-            if (bird.sprites[i] != null)
-                bird.sprites[i].sharedMaterial = inside ? insideBirdMaterial : bird.originalMaterials[i];
-        }
+        for (int i = 0; i < bird.renderers.Length; i++)
+            if (bird.renderers[i] != null)
+                bird.renderers[i].sharedMaterials = inside ? bird.insideMaterials[i] : bird.originalMaterials[i];
     }
 
     private void OnValidate()

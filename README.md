@@ -1,3 +1,9 @@
+> **目前分支：portal-birds（鳥類整合版）**
+>
+> 已整合紅卡八色鳥、黃卡黑面琵鷺＋蒼鷺，以及 Portal 進出、地形與漲潮。
+> 電腦請開 `Assets/vision/Portal/Integrated/PortalBirdsTest.unity`；手機場景為 `AR_Integrated.unity`。
+> 操作、重建與整合版 APK 選單請看 [整合說明](Assets/vision/Portal/Integrated/INTEGRATION.md)。以下保留原 Portal 模組說明。
+
 # NCKU AR PROGRAM TEAM2 — `portal` 分支說明
 
 這個分支在原本的 AR 鳥群專案上，加了一張 **橘卡（傳送門舞台）**，以及兩種**不用手機也能測試**的模式。

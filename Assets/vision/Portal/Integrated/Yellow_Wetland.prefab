@@ -1,0 +1,233 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1995502919280457929
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8709776138762841853}
+  - component: {fileID: 7537356130365410717}
+  m_Layer: 0
+  m_Name: Yellow_Wetland
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8709776138762841853
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1995502919280457929}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 388664484460450462}
+  - {fileID: 9052504972944300014}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7537356130365410717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1995502919280457929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdd42bb4ab840654a870cbc1eb4fbe98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PortalFlockAdapter
+--- !u!1 &5362721227948257085
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 388664484460450462}
+  - component: {fileID: 4530875046570382015}
+  m_Layer: 0
+  m_Name: "\u9ED1\u9762\u7435\u9DFA_\u8DEF\u7DDA"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &388664484460450462
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5362721227948257085}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.04, y: 0.04, z: 0.04}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8709776138762841853}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4530875046570382015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5362721227948257085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bd4ee0b8d0a8584b901f1277c4314b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: "Assembly-CSharp::\u9ED1\u9762\u7435\u9DFA_\u8DEF\u7DDA"
+  "\u9ED1\u9762\u7435\u9DFA": {fileID: 4649043923509379376, guid: ef7918bdc6b90b84b8646d4f58afa9b5, type: 3}
+  "\u9CE5\u96BB\u6578\u91CF": 11
+  "\u81EA\u52D5\u5339\u914D\u6A21\u578B\u7FFC\u5C55": 1
+  "\u76EE\u6A19\u6A21\u578B\u7FFC\u5C55": 0.0136
+  "\u984D\u5916\u6A21\u578B\u500D\u7387": 2
+  "\u8DEF\u5F91\u534A\u9577X": 3.5
+  "\u8DEF\u5F91\u534A\u9577Z": 2.6
+  "\u8F49\u5F4E\u534A\u5F91": 1.4
+  "\u98DB\u884C\u4E2D\u5FC3\u9AD8\u5EA6": 1.2
+  "\u5ECA\u9053\u534A\u5BEC": 1.7
+  "\u5ECA\u9053\u534A\u9AD8": 0.45
+  "\u524D\u77BB\u8DDD\u96E2": 0.55
+  "\u908A\u754C\u9810\u8B66\u6BD4\u4F8B": 0.7
+  "\u5C55\u793A\u7BC4\u570D\u534A\u5F91": {x: 5.4, y: 0.6, z: 4.5}
+  "\u540C\u7FFC\u524D\u5F8C\u9593\u8DDD": 0.4
+  "\u540C\u7FFC\u5DE6\u53F3\u9593\u8DDD": 0.28
+  "\u7DE8\u968A\u5FAE\u5C0F\u504F\u5DEE": 0.035
+  "\u8FD1\u76EE\u6A19\u5BB9\u8A31\u8DDD\u96E2": 0.16
+  "\u9060\u76EE\u6A19\u8DDD\u96E2": 0.9
+  "\u5F4E\u9053\u7DE8\u968A\u6BD4\u4F8B": 0.48
+  "\u5F4E\u9053\u5206\u96E2\u6BD4\u4F8B": 1.5
+  "\u9818\u982D\u9CE5\u7FA4\u9AD4\u5F71\u97FF": 0.15
+  "\u76EE\u524D\u968E\u6BB5": 0
+  "Separation\u5206\u96E2\u6B0A\u91CD": 2.2
+  "Alignment\u5C0D\u9F4A\u6B0A\u91CD": 0.8
+  "Cohesion\u51DD\u805A\u6B0A\u91CD": 0.12
+  "PathFollowing\u8DEF\u5F91\u6B0A\u91CD": 1.8
+  "BoundarySteering\u908A\u754C\u6B0A\u91CD": 2.8
+  "FormationSeeking\u7DE8\u968A\u6B0A\u91CD": 2.4
+  "\u9130\u5C45\u534A\u5F91": 0.85
+  "\u5206\u96E2\u8DDD\u96E2": 0.35
+  "\u57FA\u672C\u901F\u5EA6": 0.65
+  "\u6700\u4F4E\u901F\u5EA6": 0.35
+  "\u6700\u9AD8\u901F\u5EA6": 1
+  "\u6700\u5927\u8F49\u5411\u529B": 1
+  "\u6700\u5927\u5408\u529B": 1.4
+  "\u6700\u5927\u65CB\u8F49\u89D2\u901F\u5EA6": 220
+  "\u555F\u7528\u901F\u5EA6\u5DEE\u7570": 1
+  "\u901F\u5EA6\u5DEE\u7570\u6BD4\u4F8B": 0.08
+  "\u555F\u7528\u9AD8\u5EA6\u5DEE\u7570": 1
+  "\u9AD8\u5EA6\u5DEE\u7570": 0.04
+  "\u555F\u7528\u8F49\u5F4E\u5074\u50BE": 1
+  "\u6700\u5927\u5074\u50BE\u89D2": 13
+  "\u555F\u7528\u9023\u7E8C\u64FE\u52D5": 1
+  "\u64FE\u52D5\u5F37\u5EA6": 0.025
+  "\u64FE\u52D5\u983B\u7387": 0.32
+--- !u!1 &5424367385439049009
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9052504972944300014}
+  - component: {fileID: 8445333846218096489}
+  m_Layer: 0
+  m_Name: "\u84BC\u9DFA_\u8DEF\u5F91"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9052504972944300014
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5424367385439049009}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.08, y: 0.08, z: 0.08}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8709776138762841853}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8445333846218096489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5424367385439049009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b784c37684175a44a758ad3c93e1bd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: "Assembly-CSharp::\u84BC\u9DFA_\u8DEF\u5F91"
+  "\u84BC\u9DFAPrefab": {fileID: 3197827472989518815, guid: eefc4c3f07f4a8642a4545d9445b7bd2, type: 3}
+  "\u500B\u9AD4\u6578\u91CF": 3
+  "\u81EA\u52D5\u5339\u914D\u6A21\u578B\u7FFC\u5C55": 1
+  "\u76EE\u6A19\u6A21\u578B\u7FFC\u5C55": 0.051999997
+  "\u984D\u5916\u6A21\u578B\u500D\u7387": 1
+  "\u6A21\u578B\u671D\u5411\u88DC\u511FEuler": {x: 0, y: -90, z: 0}
+  LandingPoints: []
+  LandingPointCapacity: 1
+  ApproachDistance: 1.05
+  MinStandingTime: 8
+  MaxStandingTime: 16
+  EnableWading: 1
+  EnableForaging: 1
+  "\u6D89\u6C34\u6D3B\u52D5\u534A\u5F91": 0.18
+  "\u4F7F\u7528\u7A7A\u4E2D\u5F15\u5C0E\u9EDE\u6A5F\u7387": 0.35
+  "\u7BC4\u570D\u4E2D\u5FC3\u504F\u79FB": {x: 0, y: 0.65, z: 0}
+  "\u7BC4\u570D\u534A\u5F91": {x: 2.35, y: 0.85, z: 1.75}
+  "\u908A\u754C\u9810\u8B66\u6BD4\u4F8B": 0.58
+  SeparationWeight: 2.4
+  AlignmentWeight: 0.22
+  CohesionWeight: 0.04
+  PathWeight: 1.7
+  BoundaryWeight: 2.8
+  FormationWeight: 0
+  "\u9130\u5C45\u534A\u5F91": 1.15
+  "\u5206\u96E2\u8DDD\u96E2": 0.75
+  CruiseSpeed: 0.55
+  TakeoffSpeed: 0.32
+  LandingSpeed: 0.12
+  Acceleration: 0.45
+  RotationSpeed: 95
+  MinimumTurnRadius: 0.62
+  FlightHeight: 0.75
+  "\u500B\u9AD4\u901F\u5EA6\u5DEE\u7570": 0.08
+  "\u500B\u9AD4\u9AD8\u5EA6\u5DEE\u7570": 0.035
+  "\u555F\u7528\u5074\u50BE": 1
+  "\u6700\u5927\u5074\u50BE\u89D2": 9
+  "\u555F\u7528\u907F\u969C": 0
+  "\u969C\u7919\u7269\u5716\u5C64":
+    serializedVersion: 2
+    m_Bits: 0
+  "\u63A2\u6E2C\u7403\u534A\u5F91": 0.22
+  "\u63A2\u6E2C\u8DDD\u96E2": 0.9
+  "\u907F\u969C\u6B0A\u91CD": 2.5
+  "\u98DB\u884C\u52D5\u756B": Fly_Loop
+  "\u8D77\u98DB\u52D5\u756B": Takeoff
+  "\u964D\u843D\u52D5\u756B": Landing
+  "\u7AD9\u7ACB\u52D5\u756B": Standing
+  "\u6D89\u6C34\u52D5\u756B": Wading
+  "\u8993\u98DF\u52D5\u756B": Foraging
+  "\u5DE1\u98DB\u632F\u7FC5\u500D\u7387": 0.72

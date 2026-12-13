@@ -1,0 +1,42 @@
+UI 任務整合：2026_class_project
+
+Unity 請由使用者自行操作：
+1. 先停止 Play。執行 Tools > TEAM2 > UI任務整合 > 開啟首頁。
+   遇到儲存提示時，保存目前場景的修改。等 Unity 匯入、編譯完成。
+2. Game 視窗設為直式 9:16（例如 720 x 1280），按 Play。
+3. 開始 > 選鳥。黑面琵鷺現在直接進入 Assets/vision/B01.unity，並立即開始手機 AR 互動。
+   其他鳥種仍會先顯示任務說明，再進行互動；Editor 的其他鳥種用滑鼠左鍵拖曳色卡。
+   八色鳥＝紅卡；蒼鷺＝黃卡；黑面琵鷺＝藍卡。其他卡不觸發效果。
+4. 看見鳥群進窗、飛出，地景／漲潮達 90% 並保持 1.5 秒，便會顯示完成。
+   按完成並返回選鳥，完成狀態會保存在這台裝置。未完成就返回不會計入進度。
+5. 三種鳥完成後解鎖自由創作；已完成任務可以重玩。
+
+測試進度：Tools > TEAM2 > UI任務整合 > 清除測試進度。
+手機版：Tools > TEAM2 > UI任務整合 > 打包含UI的AndroidAPK。
+黑面琵鷺在 Editor 與 Android 都進入 B01；B01 是實體卡牌 AR 場景，不使用滑鼠虛擬卡。
+在手機允許相機權限後，拍攝藍卡與橘卡：藍卡生出黑面琵鷺，橘卡生出地形／傳送窗。
+把藍卡靠近橘卡可觸發鳥群進出與漲潮；可用「查看任務」閱讀說明、返回選鳥。
+其他鳥種與自由創作：Android 使用 UI_PortalAR；Editor 使用 UI_PortalTest。
+Unity Editor 可確認切換到 B01 與介面；實體圖卡辨識需在支援 ARCore 的手機測試。
+手機需同時追蹤指定色卡與橘卡。Editor 與手機各自保存進度，沒有雲端同步。
+整合場景位於 Assets/vision。原本的 PortalTest 與 AR_Integrated 場景仍保留。
+目前完成程式與素材／場景參照檢查，尚未由代理啟動 Unity Play 或執行手機實機測試。
+
+中文字型：Noto Sans CJK TC Regular，SIL Open Font License 1.1。
+來源：https://github.com/notofonts/noto-cjk/tree/main/Sans/OTF/TraditionalChinese
+授權全文：Resources/JourneyUI/OFL.txt。
+
+B01 手機追蹤穩定修正：
+橘卡短暫失去追蹤時，地形維持最後有效位置約 0.8 秒；超過緩衝才隱藏。
+任務完成仍要求實際圖卡正在追蹤，不會因緩衝畫面而直接過關。
+測試請用 Tools > TEAM2 > Android 打包 > 只打包B01（快速測試）。
+輸出：Builds/B01_QuickTest.apk。這個入口只包含 B01，返回選鳥不適用。
+此測試入口使用 Release C++、Faster (smaller) builds、ARM64 與 2 個 Bee 工作。
+建置完成或取消後會恢復原本編譯設定及單工作限制；不刪除建置快取。
+首次切換編譯模式仍會重編部分內容，無法保證立即完成；測試版執行效能可能較低。
+
+B01 Android 輕量設定：最多 2 隊黑面琵鷺，每隊仍為 11 隻；原始群體 Prefab 保留 4 隊。
+手機場景地形保留 12 層，使用 128 × 128 高度圖，並關閉鳥群陰影。
+任務提示下方會顯示實際 FPS；群聚運算、進出 Portal、潮水與完成條件沿用原規則。
+快測入口的 C++ 已改為 Release，避免 Debug 編譯影響手機效能；首次重編可能比上一版久。
+測試時把手機與橘卡保持固定。依序記錄只有橘卡、藍卡入鏡但還沒漲潮，以及藍卡靠近後的 FPS。

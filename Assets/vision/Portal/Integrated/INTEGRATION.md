@@ -6,8 +6,8 @@
 
 使用 Unity **6000.3.18f1** 開啟此專案。
 
-- 電腦預覽：`Assets/vision/Portal/Integrated/PortalBirdsTest.unity`。
-- 手機 AR：`Assets/vision/Portal/Integrated/AR_Integrated.unity`，已設為預設建置場景。
+- 電腦預覽：`Assets/vision/PortalBirdsTest.unity`。
+- 手機 AR：`Assets/vision/AR_Integrated.unity`，已設為預設建置場景。
 - 紅卡：八色鳥（沿用 test01 的原生路徑與參數）。
 - 黃卡：黑面琵鷺與蒼鷺（蒼鷺採用 test01 中 GameObject (2) 的設定）。
 - 藍卡：Portal 漲潮；橘卡：Portal 舞台。

@@ -6,8 +6,32 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/vision/Portal/Integrated/AR_Integrated.unity
-    guid: 8a2113101f2238a43837376d0278f2a8
+    path: Assets/vision/UI_Home.unity
+    guid: 736412316d43f7847a22766eebe171c9
+  - enabled: 1
+    path: Assets/vision/UI_BirdSelection.unity
+    guid: 7e929150e4775c0bb8e6965ddc6f4996
+  - enabled: 1
+    path: Assets/vision/B01.unity
+    guid: fba4451481d568942b3e2ea3551dd1a2
+  - enabled: 1
+    path: Assets/vision/B02.unity
+    guid: a2ae1d4734f23a54188e3bc925d69bd6
+  - enabled: 1
+    path: Assets/vision/B03.unity
+    guid: 58f5e4c0f09358b48b36ffc5f9c6fe64
+  - enabled: 1
+    path: Assets/vision/B04.unity
+    guid: 3bd849eb047726d49b222b05e3ebb306
+  - enabled: 0
+    path: Assets/vision/UI_PortalTest.unity
+    guid: 9f349a4510355b9985de567c5848c89b
+  - enabled: 0
+    path: Assets/vision/UI_PortalAR.unity
+    guid: b180298d7bc95f78be9e3f5ce250b578
+  - enabled: 0
+    path: Assets/vision/AR_Integrated.unity
+    guid: 26d822b36abaab14298f314405e1a1ff
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: d1a39802345906140bd0fd1bc92e4c27, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

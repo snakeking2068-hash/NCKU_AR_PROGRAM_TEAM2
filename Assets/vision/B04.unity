@@ -488,6 +488,7 @@ GameObject:
   - component: {fileID: 573398161}
   - component: {fileID: 573398162}
   - component: {fileID: 573398160}
+  - component: {fileID: 2123456101}
   m_Layer: 0
   m_Name: XR Origin
   m_TagString: Untagged
@@ -538,7 +539,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 573398159}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f2c04433268051b780e8e3c6424cfc99, type: 3}
   m_Name: 
@@ -692,6 +693,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2093668205}
   - component: {fileID: 2093668204}
+  - component: {fileID: 2123456102}
+  - component: {fileID: 2123456103}
   m_Layer: 0
   m_Name: BirdJourneyMission
   m_TagString: Untagged
@@ -739,6 +742,83 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2123456101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 573398159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 728ad7fae8e460a4ba41265c7308d757, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.XR.ARFoundation::UnityEngine.XR.ARFoundation.ARAnchorManager
+  <trackablesChanged>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  m_AnchorPrefab: {fileID: 0}
+--- !u!114 &2123456102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093668203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fb74e6224b9534090ec25cd1a93f59b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Team2.Birding.WatchingHabitat
+  imageManager: {fileID: 573398161}
+  portalStagePrefab: {fileID: 3718057420543914556, guid: b193903ee7a587c40b9a396d7fe3a0bc, type: 3}
+  blueRepulsor: {fileID: 573398160}
+  redFlockPrefab: {fileID: 7370795658875603400, guid: 5271f0ef11944a918f5a6eead98c772f, type: 3}
+  yellowFlockPrefab: {fileID: 7664861935091303112, guid: cda741b5c39c4436a511aba7e8192818, type: 3}
+  blueFlockPrefab: {fileID: 4499657242121251494, guid: e640146265af6a244b76988a0a412a41, type: 3}
+  redCard: {fileID: 0}
+  yellowCard: {fileID: 0}
+  blueCard: {fileID: 0}
+  portalStage: {fileID: 0}
+  requireFreeMode: 1
+  mission: {fileID: 2093668204}
+  anchorManager: {fileID: 2123456101}
+  holdLastPose: 1
+  holdSeconds: 0
+  positionSmoothing: 12
+  rotationSmoothing: 12
+  surfaceOffset: 0.02
+  portalReturnOffset: 0.02
+  portalLostGraceSeconds: 0.8
+  useSpatialAnchor: 1
+  anchorRetrySeconds: 2
+  mobilePerformanceMode: 1
+  mobileSpoonbillTeams: 2
+  mobileSpoonbillPatrolRadius: 0.05
+  mobileTerrainLayers: 8
+  mobileTerrainResolution: 96
+  mobileBirdShadows: 0
+--- !u!114 &2123456103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093668203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be5a04771125ea0b8d2401d9333315c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Team2.Birding.BirdWatchingV1
+  minZoom: 1
+  maxZoom: 4
+  initialZoom: 2
+  zoomSeconds: 0.6
+  sliderZoomSeconds: 0.1
+  followSeconds: 0.2
+  tapRadiusAt720: 40
+  hudPrefab: {fileID: 1005, guid: 86478b2f34cb401780424c7c04182690, type: 3}
+  hudView: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

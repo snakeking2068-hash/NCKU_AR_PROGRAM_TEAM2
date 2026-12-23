@@ -1,0 +1,94 @@
+候鳥共創領域／B04 自由模式賞鳥整合
+Unity 6.3 LTS 6000.3.18f1、AR Foundation/ARCore 6.3.5、URP 17.3.0。
+
+這次直接整合原 Assets/vision/B04.unity，不需要匯入 unitypackage。
+範圍限 B04 與 BirdWatchingV1 獨立測試模組。B01～B03、首頁、選鳥、
+任務進度、共用鳥群/舞台 Prefab、原生 Build Profiles 與 Build Settings 均保留。
+
+正式 B04 進入方式
+1. 沿用原首頁→選鳥→完成三鳥任務→解鎖自由創作流程。
+2. Android 自由模式仍進 Assets/vision/B04.unity；原本的開始互動、
+   返回選鳥、查看任務功能保留，不會重設裝置完成紀錄。
+3. 按開始互動後才生成卡牌內容及賞鳥 HUD；開啟任務說明時，賞鳥
+   暫時結束並回到完整畫面，關閉說明後可重新開始賞鳥。
+4. Editor 的既有選單自由模式仍進 UI_PortalTest。若要在電腦測賞鳥，
+   請使用下列獨立預覽；不要因此修改 B01～B03 或進度資料。
+
+B04 場景配置
+- BirdJourneyMission：保留原 PortalBirdsMissionController，新增
+  WatchingHabitat 與 BirdWatchingV1；Require Free Mode 開啟。
+- XR Origin：預先配置 ARAnchorManager；原 JourneyARSpawner 保留但停用。
+  WatchingHabitat 是此場景唯一內容生成者，請避免同時啟用兩個生成器。
+- 沿用原圖卡庫、三種鳥群及舞台 Prefab；沒有重建模型、動畫或材質。
+
+定位保持
+- Tracking 時跟隨實體卡；Limited、None 或原 trackable 被移除時，內容
+  由獨立穩定 home 保留最後有效位置；同張參考圖卡重辨時重用既有內容。
+- 不同卡片依參考圖 GUID 區分；重辨不應多生一份鳥群或舞台。
+- 空間錨點暫時無法建立時先維持現有座標並重試。
+- 藍卡的驅離與漲潮仍沿用原 BlueCardRepulsor：需要即時有效辨識；
+  這不會修改 B01～B03 的判斷。鳥卡靠近橘卡的傳送門沿用原舞台功能。
+
+Inspector：WatchingHabitat（B04 的 BirdJourneyMission）
+- Require Free Mode：正式 B04 必須開啟；獨立測試場景關閉。
+- Mission／Image Manager／Anchor Manager／Prefabs：已接好，保留原引用。
+- Hold Last Pose：失去辨識時是否繼續顯示。
+- Hold Seconds：0 持續保持到離開場景；大於 0 為失追後保持顯示秒數。
+- Position Smoothing／Rotation Smoothing：預設 12；0 直接跟隨。
+  數值越小越平滑、延遲較大；數值越大跟隨越緊。
+- Surface Offset：預設 0.02 公尺；鳥群初次生成及傳送門返卡高度。
+- Portal Return Offset：配合原 PortalStage 的 Home Surface Offset，
+  目前 0.02 公尺。只有更換舞台設定時才需配對調整。
+- Portal Lost Grace Seconds：預設 0.8 秒，供既有返卡規則使用。
+- Use Spatial Anchor：預設開啟；Anchor Retry Seconds 預設 2 秒。
+- Mobile Performance：沿用既有 B04 的層數 8、解析度 96、琵鷺 2 隊、
+  巡飛半徑 0.05 公尺等設定；原 Prefab 本體未被覆寫。
+
+賞鳥操作
+1. 掃描紅、黃、藍鳥卡後按「賞鳥」，點一隻鳥即可鎖定。
+2. 持續追蹤同一隻鳥；點另一隻可切換，右側倍率滑桿可數位放大。
+3. 按「解除鎖定」保留賞鳥模式並回到設定的最小倍率。
+4. 按「結束賞鳥」回到完整 1 倍畫面；電腦預覽恢復拖卡。
+5. 鳥進入傳送窗或離開完整視野時解除鎖定，顯示重新尋找提示。
+6. Esc 可先解除鎖定，再結束賞鳥。手機切到背景會結束賞鳥。
+
+Inspector：BirdWatchingV1
+- Min Zoom／Max Zoom／Initial Zoom：預設 1／4／2 倍，Initial 自動限制在範圍內。
+- Zoom Seconds：預設 0.6 秒，鎖定/解除的縮放過渡時間。
+- Slider Zoom Seconds：預設 0.1 秒，拖動滑桿的縮放過渡時間。
+- Follow Seconds：預設 0.2 秒，追蹤反應時間；以上秒數越小反應越快。
+- Tap Radius At 720：預設 40，短邊 720 像素時的點選半徑，依螢幕縮放。
+- Hud Prefab：已指定 BirdWatchingHud。若手動在場景擺入 UI，可將該
+  WatchHud 指到 Hud View，優先使用場景介面。
+
+可人工編輯 UI
+- 開啟 Assets/BirdWatchingV1/BirdWatchingHud.prefab。
+- RectTransform 控制位置與尺寸；Image/Text 控制顏色、字體與字級。
+- 預置 Canvas、CanvasScaler、Raycaster、按鈕、文字、滑桿、追蹤框及
+  EventSystem；執行時只綁事件、更新文字/倍率/狀態與安全區。
+- 狀態列與賞鳥按鈕已避開原 B04 上方任務列、下方返回/任務操作列。
+- 追蹤框大小與鎖定按鈕位移，可在 WatchHud Inspector 調整。
+- 滑桿的 Min/Max 由 BirdWatchingV1 的設定綁定，請在控制器改倍率。
+- WatchHud 的 Respect Safe Area 開啟時會調整安全區容器 anchors，
+  子物件排版仍可人工調整。不要清除 View 的必要元件參照。
+
+獨立測試場景（仍保留）
+- B04_BirdWatching_Preview.unity：電腦虛擬卡、滑鼠點鳥/拖卡。
+- B04_BirdWatching_V1.unity：Android AR 測試，不需完成三項任務。
+- Tools→TEAM2→賞鳥 V1→電腦預覽（開啟並播放）可開獨立預覽。
+- 新的 Tools→TEAM2→B04 整合檢查提供只讀資產驗證與可回復的
+  獨立 Preview Smoke Test；它們不是遊戲運作依賴，不會重建正式場景。
+- 驗證結果寫在專案 Logs/B04IntegrationChecks.json、B04PreviewSmoke.json。
+  Smoke 遇到尚未儲存的場景會拒絕開始；不替你儲存、清進度或修改設定。
+- 「可回復的正式 B04 Synthetic Smoke Test」另驗證原 B04 的入口限制、
+  說明視窗、合成姿態保持與同 GUID 重辨重用。僅在本次 Play 記憶體中
+  模擬自由狀態／圖卡，不寫完成紀錄，不能代表真的 ARCore 失追或重辨。
+  結果為 Logs/B04FormalSyntheticSmoke.json。
+
+數位縮放保留 URP Render Graph 的合成畫面裁切，實景與虛擬鳥共用同一個
+crop，Overlay UI 不跟著放大。不是光學變焦；未以場景深度圖判定局部遮蔽。
+沒有 Render Graph 時保留單鳥選取並回到 1 倍，Console 會顯示警告。
+
+Android 建置由使用者自行配置原生 Build Profiles，本次未調整。
+Editor 預覽/資產檢查不代表真機 AR 驗證通過：仍須測遮卡/重辨、多卡
+傳送門、實景與鳥群同步放大、ARCore 裝置效能/發熱及前後台恢復。

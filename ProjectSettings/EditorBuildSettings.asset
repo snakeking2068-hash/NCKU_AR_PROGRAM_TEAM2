@@ -32,6 +32,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/vision/AR_Integrated.unity
     guid: 26d822b36abaab14298f314405e1a1ff
+  - enabled: 0
+    path: Assets/vision/PortalTest.unity
+    guid: c1d76e1535d746c4383945536e85f21d
+  - enabled: 0
+    path: Assets/BirdWatchingV1/B04_BirdWatching_V1.unity
+    guid: 3cc4595f209c5d6dae9a27f168825170
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: d1a39802345906140bd0fd1bc92e4c27, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
